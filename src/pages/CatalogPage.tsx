@@ -1,11 +1,19 @@
-import { CatalogGrid } from '@/components/CatalogGrid/CatalogGrid'
-import '@/styles/ui.css'
-import './pages.css'
-import './CatalogPage.css'
+import { useInView } from "@/hooks/useInView";
+import { CatalogGrid } from "@/components/CatalogGrid/CatalogGrid";
+import "@/styles/ui.css";
+import "./pages.css";
+import "./CatalogPage.css";
 
 export function CatalogPage() {
+  const { ref, inView } = useInView<HTMLElement>(0.18);
+
   return (
-    <section className="page-section page-section--top catalog-page">
+    <section
+      ref={ref}
+      className={`page-section page-section--top catalog-page reveal${
+        inView ? " reveal--visible" : ""
+      }`}
+    >
       <div className="container">
         <header className="catalog-page__header">
           <h1 className="catalog-page__title">Catálogo</h1>
@@ -14,5 +22,5 @@ export function CatalogPage() {
         <CatalogGrid />
       </div>
     </section>
-  )
+  );
 }

@@ -16,6 +16,7 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  color: inherit;
 }
 
 .product-card__image-wrap {
@@ -32,7 +33,7 @@
   z-index: 1;
   padding: 4px 12px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-silver);
@@ -70,6 +71,7 @@
   font-family: var(--font-display);
   font-size: 24px;
   line-height: 1.1;
+  text-transform: none;
   color: var(--text-primary);
 }
 
@@ -103,6 +105,7 @@
   padding: 12px 16px;
   border-radius: 0;
   letter-spacing: 0.1em;
+  justify-content: center;
 }
 
 .product-card__cta .btn-whatsapp:hover {

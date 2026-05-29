@@ -9,16 +9,16 @@
   --bg-card: #1c1c1c;
 
   --text-primary: #f2f0eb;
-  --text-muted: #888884;
-  --text-silver: #c0bdb8;
+  --text-muted: #bfbfb8; /* aumentado para melhor contraste em fundos escuros */
+  --text-silver: #d0cdc7; /* leve clareamento para legibilidade */
   --text-secondary: #c9c6c1;
   --outline-variant: #5c403d;
 
   --accent-red: #c0151a;
   --accent-red-hover: #e01a20;
 
-  --border-subtle: rgba(192, 189, 184, 0.12);
-  --border-strong: rgba(192, 189, 184, 0.35);
+  --border-subtle: rgba(192, 189, 184, 0.18);
+  --border-strong: rgba(192, 189, 184, 0.5);
 
   --whatsapp-green: #25d366;
   --whatsapp-green-hover: #1da851;
@@ -44,7 +44,9 @@
   --container-max: 1280px;
   --container-padding: clamp(16px, 5vw, 80px);
 
-  --grid-products: repeat(auto-fill, minmax(280px, 1fr));
+  --grid-products: repeat(auto-fit, minmax(260px, 1fr));
+
+  --nav-height: 72px;
 
   --bp-md: 768px;
   --bp-lg: 1024px;

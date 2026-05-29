@@ -1,15 +1,19 @@
 .catalog-grid {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 .catalog-grid__filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  padding: var(--space-lg) 0;
+  padding: var(--space-md) 0 var(--space-lg);
   border-bottom: 1px solid rgb(92 64 61 / 0.3);
+}
+
+.catalog-grid__filters .filter-pill {
+  border-radius: var(--radius-pill);
 }
 
 .catalog-grid__empty {

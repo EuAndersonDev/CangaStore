@@ -1,22 +1,37 @@
-import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
-import { BrandLogo } from '@/components/BrandLogo/BrandLogo'
-import { WhatsAppButton } from '@/components/WhatsAppButton/WhatsAppButton'
-import { buildGeneralWhatsAppLink } from '@/utils/whatsapp'
-import './Navbar.css'
+import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
+import { BrandLogo } from "@/components/BrandLogo/BrandLogo";
+import { WhatsAppButton } from "@/components/WhatsAppButton/WhatsAppButton";
+import { buildGeneralWhatsAppLink } from "@/utils/whatsapp";
+import "./Navbar.css";
 
 const links = [
-  { to: '/', label: 'Início', end: true },
-  { to: '/catalogo', label: 'Catálogo' },
-  { to: '/sobre', label: 'Sobre' },
-  { to: '/contato', label: 'Contato' },
-]
+  { to: "/", label: "Início", end: true },
+  { to: "/catalogo", label: "Catálogo" },
+  { to: "/sobre", label: "Sobre" },
+  { to: "/contato", label: "Contato" },
+  { to: "/faq", label: "FAQ" },
+];
 
 export function Navbar() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrolled = () => {
+      setScrolled(window.scrollY > 16);
+    };
+
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
 
   return (
-    <header className={`navbar${open ? ' navbar--open' : ''}`}>
+    <header
+      className={`navbar${open ? " navbar--open" : ""}${scrolled ? " navbar--scrolled" : ""}`}
+    >
       <div className="container navbar__inner">
         <div className="navbar__left">
           <BrandLogo size="sm" />
@@ -34,7 +49,7 @@ export function Navbar() {
                   to={to}
                   end={end}
                   className={({ isActive }) =>
-                    `navbar__link${isActive ? ' navbar__link--active' : ''}`
+                    `navbar__link${isActive ? " navbar__link--active" : ""}`
                   }
                   onClick={() => setOpen(false)}
                 >
@@ -57,7 +72,7 @@ export function Navbar() {
           type="button"
           className="navbar__toggle"
           aria-expanded={open}
-          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
           onClick={() => setOpen((v) => !v)}
         >
           <span />
@@ -75,6 +90,9 @@ export function Navbar() {
                 <NavLink
                   to={to}
                   end={end}
+                  className={({ isActive }) =>
+                    `navbar__mobile-link${isActive ? " navbar__mobile-link--active" : ""}`
+                  }
                   onClick={() => setOpen(false)}
                 >
                   {label}
@@ -90,5 +108,5 @@ export function Navbar() {
         />
       </div>
     </header>
-  )
+  );
 }

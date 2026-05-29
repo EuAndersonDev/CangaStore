@@ -1,249 +1,217 @@
-.hero-legado {
+.hero-home {
   position: relative;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: calc(72px + 2rem) 0 var(--space-3xl);
+  padding: calc(var(--nav-height) + 2rem) 0 5rem;
   overflow: hidden;
   background: var(--bg-primary);
 }
 
-.hero-legado__metal {
+.hero-home__bg,
+.hero-home__vignette,
+.hero-home__grain,
+.hero-home__overlay {
   position: absolute;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
+}
+
+.hero-home__bg {
+  background:
+    radial-gradient(circle at 80% 50%, rgb(189 17 24 / 0.16) 0%, transparent 60%),
+    radial-gradient(circle at 50% 0%, rgb(255 255 255 / 0.04), transparent 34%),
+    linear-gradient(180deg, rgb(13 13 13 / 0.98), var(--bg-primary));
+}
+
+.hero-home__vignette {
+  box-shadow: inset 0 0 160px rgb(0 0 0 / 0.92);
+}
+
+.hero-home__grain {
+  opacity: 0.06;
+  background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+  mix-blend-mode: screen;
+}
+
+.hero-home__overlay {
+  display: grid;
+  place-items: center;
+  opacity: 0.1;
+  color: var(--outline-variant);
+  transform: translate3d(0, 0, 0);
+  transition: transform 180ms linear;
   will-change: transform;
-  background-image:
-    radial-gradient(
-      circle at 50% 50%,
-      rgb(255 255 255 / 0.03) 0%,
-      transparent 80%
-    ),
-    linear-gradient(
-      45deg,
-      transparent 45%,
-      rgb(189 17 24 / 0.05) 50%,
-      transparent 55%
-    );
-  background-size:
-    100% 100%,
-    4px 4px;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  mask-image: linear-gradient(to bottom, black, transparent);
 }
 
-.hero-legado__leather {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url('https://www.transparenttextures.com/patterns/leather.png');
+.hero-home__knives {
+  width: min(72vw, 600px);
+  height: auto;
 }
 
-.hero-legado__grid {
+.hero-home__inner {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2xl);
+  min-height: calc(100vh - var(--nav-height) - 5rem);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-home__watermark {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(88vw, 640px);
+  transform: translate(-50%, -18%);
+  opacity: 0.14;
+  pointer-events: none;
+  filter: grayscale(1);
+  transition: transform 180ms linear;
+  will-change: transform;
+}
+
+.hero-home__watermark-img {
   width: 100%;
+  height: auto;
 }
 
-.hero-legado__text {
+.hero-home__content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  animation: hero-legado-in 500ms ease-out both;
-}
-
-.hero-legado__eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--accent-red);
-}
-
-.hero-legado__title {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: 0.05em;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.hero-legado__copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  max-width: 36rem;
-}
-
-.hero-legado__copy p {
-  font-family: var(--font-body);
-  font-size: 1.25rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.hero-legado__copy strong {
-  color: var(--text-primary);
-  font-weight: 700;
-}
-
-.hero-legado__badge {
-  display: flex;
   align-items: center;
-  gap: var(--space-md);
-  padding-top: var(--space-sm);
+  gap: var(--space-lg);
+  max-width: 52rem;
+  transition: transform 180ms linear;
+  will-change: transform;
 }
 
-.hero-legado__badge-line {
-  width: 3rem;
-  height: 1px;
-  background: var(--accent-red);
-}
-
-.hero-legado__badge-text {
+.hero-home__eyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-style: italic;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--text-muted);
 }
 
-.hero-legado__visual {
+.hero-home__title {
   display: flex;
-  justify-content: center;
-  z-index: 1;
-  animation: hero-legado-zoom 600ms ease-out 120ms both;
-}
-
-.hero-legado__frame {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  aspect-ratio: 1 / 1;
-}
-
-.hero-legado__frame::before {
-  content: '';
-  position: absolute;
-  inset: -1rem;
-  border: 1px solid rgb(92 64 61 / 0.5);
-  transition: border-color 0.7s ease;
-  pointer-events: none;
-}
-
-.hero-legado__frame:hover::before {
-  border-color: var(--accent-red);
-}
-
-.hero-legado__frame-corner {
-  position: absolute;
-  top: -3rem;
-  left: -3rem;
-  width: 6rem;
-  height: 6rem;
-  border-top: 2px solid var(--accent-red);
-  border-left: 2px solid var(--accent-red);
-  pointer-events: none;
-}
-
-.hero-legado__logo-box {
-  width: 100%;
-  height: 100%;
-  padding: 3rem;
-  background: var(--bg-surface);
-  border: 1px solid #5c403d;
-  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 150px #000;
-}
-
-.hero-legado__logo-box.vignette {
-  box-shadow: inset 0 0 150px #000;
-}
-
-.hero-legado__logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 0 15px rgb(189 11 24 / 0.3));
-}
-
-.hero-legado__caption {
-  position: absolute;
-  bottom: 1rem;
-  right: -2rem;
-  padding: 0.5rem 1rem;
-  background: var(--bg-primary);
-  border: 1px solid #5c403d;
-}
-
-.hero-legado__caption p {
+  gap: 0;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1.3;
   color: var(--text-primary);
-  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 14vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transition: transform 180ms linear;
+  will-change: transform;
 }
 
-@keyframes hero-legado-in {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.hero-home__subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.6;
+  font-style: italic;
 }
 
-@keyframes hero-legado-zoom {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.hero-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
 }
 
-@media (min-width: 1024px) {
-  .hero-legado__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-2xl);
-  }
+.hero-home__cta {
+  min-width: 220px;
+}
 
-  .hero-legado__visual {
-    justify-content: flex-end;
-  }
+.hero-home__cta--outline.btn-whatsapp {
+  color: var(--whatsapp-green);
+  border-color: var(--whatsapp-green);
+}
+
+.hero-home__cta--outline.btn-whatsapp:hover {
+  background: rgb(37 211 102 / 0.1);
+}
+
+.hero-home__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: hero-scroll-pulse 2.8s ease-in-out infinite;
+}
+
+.hero-home__scroll span:last-child {
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 @media (max-width: 767px) {
-  .hero-legado__caption {
-    right: 0;
+  .hero-home {
+    padding-top: calc(var(--nav-height) + 1rem);
   }
 
-  .hero-legado__frame-corner {
-    top: -1.5rem;
-    left: -1.5rem;
-    width: 4rem;
-    height: 4rem;
+  .hero-home__inner {
+    min-height: calc(100vh - var(--nav-height) - 3rem);
+    justify-content: center;
+  }
+
+  .hero-home__watermark {
+    width: min(94vw, 520px);
+    transform: translate(-50%, -8%);
+  }
+
+  .hero-home__actions {
+    gap: var(--space-md);
+  }
+
+  .hero-home__cta {
+    width: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-legado__text,
-  .hero-legado__visual {
+  .hero-home__overlay,
+  .hero-home__title,
+  .hero-home__watermark,
+  .hero-home__content,
+  .hero-home__scroll {
+    transition: none;
     animation: none;
+  }
+}
+
+@keyframes hero-scroll-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: translate(-50%, 8px);
+    opacity: 1;
   }
 }

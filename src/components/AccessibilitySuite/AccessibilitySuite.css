@@ -1,0 +1,30 @@
+.vlibras-root {
+  position: fixed;
+  left: 16px;
+  top: 300px;
+  z-index: 41;
+}
+
+
+#userwayAccessibilityIcon,
+.uwy,
+iframe#userwayAccessibilityIcon {
+  right: 16px !important;
+  top: 300px !important;
+  bottom: auto !important;
+}
+
+@media (max-width: 640px) {
+  .vlibras-root {
+    left: 10px;
+    top: 260px;
+  }
+
+  #userwayAccessibilityIcon,
+  .uwy,
+  iframe#userwayAccessibilityIcon {
+    right: 10px !important;
+    top: 260px !important;
+    bottom: auto !important;
+  }
+}

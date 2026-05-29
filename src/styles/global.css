@@ -8,6 +8,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg-primary);
 }
 
 body {
@@ -16,8 +17,15 @@ body {
   font-size: 18px;
   line-height: 1.7;
   color: var(--text-primary);
-  background: var(--bg-primary);
+  background:
+    radial-gradient(circle at top, rgb(189 17 24 / 0.12), transparent 28%),
+    linear-gradient(180deg, rgb(13 13 13 / 0.99), var(--bg-primary));
   -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 img {
@@ -53,8 +61,10 @@ p {
 }
 
 .container {
-  width: min(100% - 2 * var(--container-padding), var(--container-max));
+  width: 100%;
+  max-width: var(--container-max);
   margin-inline: auto;
+  padding-inline: var(--container-padding);
 }
 
 .sr-only {

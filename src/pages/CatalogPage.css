@@ -1,9 +1,29 @@
+.catalog-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.catalog-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgb(192 21 26 / 0.08), transparent 26%),
+    radial-gradient(circle at right top, rgb(255 180 171 / 0.06), transparent 22%);
+}
+
+.catalog-page .container {
+  position: relative;
+  z-index: 1;
+}
+
 .catalog-page__header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-sm);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 
 .catalog-page__title {

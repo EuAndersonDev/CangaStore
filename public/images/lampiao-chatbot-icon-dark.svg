@@ -1,0 +1,71 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGlow" x1="200" y1="160" x2="824" y2="864" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0.45" stop-color="#BFC4CB" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#6E7681" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="silverMain" x1="218" y1="196" x2="792" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFDFF"/>
+      <stop offset="0.18" stop-color="#DDE2E9"/>
+      <stop offset="0.35" stop-color="#AAB2BC"/>
+      <stop offset="0.55" stop-color="#E7EBF1"/>
+      <stop offset="0.76" stop-color="#8A939E"/>
+      <stop offset="1" stop-color="#F5F7FA"/>
+    </linearGradient>
+
+    <linearGradient id="silverEdge" x1="246" y1="220" x2="770" y2="748" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8FAFD"/>
+      <stop offset="0.5" stop-color="#959FAC"/>
+      <stop offset="1" stop-color="#ECEFF4"/>
+    </linearGradient>
+
+    <radialGradient id="chromeSpot" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(392 364) rotate(45) scale(312 280)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="0.45" stop-color="#D3D9E1" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#9EA7B3" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softShadow" x="140" y="120" width="744" height="744" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+
+    <filter id="sparkGlow" x="688" y="188" width="176" height="176" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0.58  0 0 1 0 0.96  0 0 0 0.8 0"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1024" height="1024" rx="160" fill="#1F232A"/>
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#bgGlow)"/>
+
+  <g filter="url(#softShadow)">
+    <path d="M254 596C265 510 318 438 403 402C480 370 571 372 647 405C724 438 772 508 784 596C703 644 607 670 513 670C421 670 332 645 254 596Z" fill="url(#silverMain)"/>
+    <path d="M358 390C375 318 439 266 513 266C587 266 651 318 668 390C620 374 567 365 513 365C459 365 406 374 358 390Z" fill="url(#silverMain)"/>
+
+    <path d="M226 604C307 658 406 688 512 688C621 688 723 657 806 602" stroke="url(#silverEdge)" stroke-width="28" stroke-linecap="round"/>
+
+    <path d="M270 598C282 512 334 447 410 414C482 383 568 385 639 416C712 447 760 513 772 597" stroke="#EEF2F7" stroke-opacity="0.62" stroke-width="10"/>
+    <path d="M365 392C381 330 442 284 512 284C582 284 643 330 659 392" stroke="#EEF2F7" stroke-opacity="0.6" stroke-width="10"/>
+
+    <ellipse cx="512" cy="524" rx="90" ry="58" fill="#67717F" fill-opacity="0.22"/>
+    <ellipse cx="512" cy="514" rx="66" ry="34" fill="#F8FBFF" fill-opacity="0.5"/>
+
+    <path d="M364 436L316 474" stroke="#EAF0F8" stroke-width="14" stroke-linecap="round"/>
+    <path d="M660 436L708 474" stroke="#EAF0F8" stroke-width="14" stroke-linecap="round"/>
+
+    <path d="M350 590C350 551 382 519 421 519H603C642 519 674 551 674 590V604C674 615 665 624 654 624H370C359 624 350 615 350 604V590Z" fill="#0F141C" fill-opacity="0.28"/>
+    <path d="M350 590C350 551 382 519 421 519H603C642 519 674 551 674 590V604C674 615 665 624 654 624H370C359 624 350 615 350 604V590Z" stroke="#DDE3EB" stroke-width="8"/>
+
+    <path d="M370 624L420 676" stroke="#DDE3EB" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <ellipse cx="512" cy="478" rx="312" ry="280" fill="url(#chromeSpot)"/>
+
+  <g>
+    <circle cx="776" cy="276" r="46" fill="#D8E1EE" fill-opacity="0.28" filter="url(#sparkGlow)"/>
+    <path d="M776 232L786 262L816 272L786 282L776 312L766 282L736 272L766 262L776 232Z" fill="#F1F7FF"/>
+    <path d="M776 232L786 262L816 272L786 282L776 312L766 282L736 272L766 262L776 232Z" stroke="#BBC8D8" stroke-width="4"/>
+  </g>
+</svg>

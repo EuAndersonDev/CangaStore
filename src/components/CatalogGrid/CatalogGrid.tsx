@@ -1,17 +1,17 @@
-import { useMemo, useState } from 'react'
-import { ProductCard } from '@/components/ProductCard/ProductCard'
-import { CATEGORIES, type CategoryFilter } from '@/config/site'
-import { products } from '@/data/products'
-import '@/styles/ui.css'
-import './CatalogGrid.css'
+import { useMemo, useState } from "react";
+import { ProductCard } from "@/components/ProductCard/ProductCard";
+import { CATEGORIES, type CategoryFilter } from "@/config/site";
+import { products } from "@/data/products";
+import "@/styles/ui.css";
+import "./CatalogGrid.css";
 
 export function CatalogGrid() {
-  const [filter, setFilter] = useState<CategoryFilter>('Todos')
+  const [filter, setFilter] = useState<CategoryFilter>("Todos");
 
   const filtered = useMemo(() => {
-    if (filter === 'Todos') return products
-    return products.filter((p) => p.category === filter)
-  }, [filter])
+    if (filter === "Todos") return products;
+    return products.filter((p) => p.category === filter);
+  }, [filter]);
 
   return (
     <div className="catalog-grid">
@@ -26,7 +26,7 @@ export function CatalogGrid() {
             type="button"
             role="tab"
             aria-selected={filter === cat}
-            className={`filter-pill${filter === cat ? ' filter-pill--active' : ''}`}
+            className={`filter-pill${filter === cat ? " filter-pill--active" : ""}`}
             onClick={() => setFilter(cat)}
           >
             {cat}
@@ -40,11 +40,15 @@ export function CatalogGrid() {
         </p>
       ) : (
         <div className="product-grid">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {filtered.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              revealDelay={index * 120}
+            />
           ))}
         </div>
       )}
     </div>
-  )
+  );
 }

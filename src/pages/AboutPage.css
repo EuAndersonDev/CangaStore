@@ -1,13 +1,12 @@
-.about {
+.about-page {
   position: relative;
   min-height: 80vh;
-  padding-top: calc(72px + var(--space-2xl));
-  padding-bottom: var(--space-3xl);
+  padding-block: clamp(6.5rem, 10vw, 8rem) var(--space-3xl);
   overflow: hidden;
   background: var(--bg-primary);
 }
 
-.about__grain {
+.about-page__grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -15,50 +14,54 @@
   background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
 }
 
-.about__inner {
+.about-page__inner {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
   width: min(100%, 1440px);
-  min-height: calc(80vh - 72px - var(--space-2xl));
+  min-height: min(80vh, 960px);
   margin-inline: auto;
 }
 
-.about__text {
+.about-page__text {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--space-2xl) var(--container-padding);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--container-padding);
 }
 
-.about__header {
+.about-page__header {
   margin-bottom: var(--space-lg);
 }
 
-.about__title {
+.about-page__title {
   font-family: var(--font-display);
   font-size: clamp(3rem, 8vw, 4.5rem);
   line-height: 1;
   letter-spacing: 0.05em;
   color: var(--text-primary);
   margin: 0 0 var(--space-md);
+  transition: transform 180ms linear;
+  will-change: transform;
 }
 
-.about__title-rule {
+.about-page__rule {
   width: 64px;
   height: 4px;
   background: var(--accent-red);
+  transition: transform 180ms linear, opacity 180ms ease;
+  will-change: transform, opacity;
 }
 
-.about__prose {
+.about-page__prose {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   max-width: 36rem;
 }
 
-.about__prose p {
+.about-page__prose p {
   margin: 0;
   font-family: var(--font-crimson);
   font-size: 17px;
@@ -66,7 +69,7 @@
   color: var(--text-silver);
 }
 
-.about__list {
+.about-page__list {
   list-style: none;
   margin: var(--space-xl) 0 0;
   padding: 0;
@@ -75,35 +78,37 @@
   gap: var(--space-sm);
 }
 
-.about__list li {
+.about-page__list li {
   display: flex;
   align-items: center;
   gap: var(--space-md);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.33;
   color: var(--text-silver);
 }
 
-.about__bullet {
+.about-page__bullet {
   flex-shrink: 0;
   font-size: 1.25rem;
   color: var(--accent-red);
 }
 
-.about__visual {
+.about-page__visual {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-2xl) var(--container-padding);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--container-padding);
   background: var(--bg-surface);
   border-top: 2px solid color-mix(in srgb, var(--accent-red) 20%, transparent);
   overflow: hidden;
+  transition: transform 220ms ease;
+  will-change: transform;
 }
 
-.about__visual-gradient {
+.about-page__ambient {
   position: absolute;
   inset: 0;
   background: linear-gradient(
@@ -114,7 +119,7 @@
   pointer-events: none;
 }
 
-.about__visual-content {
+.about-page__visual-content {
   position: relative;
   z-index: 1;
   display: flex;
@@ -123,12 +128,14 @@
   text-align: center;
 }
 
-.about__logo-wrap {
+.about-page__logo-wrap {
   margin-bottom: var(--space-2xl);
   filter: drop-shadow(0 0 30px color-mix(in srgb, var(--accent-red) 10%, transparent));
+  transition: transform 220ms ease;
+  will-change: transform;
 }
 
-.about__tagline {
+.about-page__tagline {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 14px;
@@ -137,21 +144,27 @@
   color: var(--text-silver);
 }
 
-.about__tagline-rule {
+.about-page__tagline-rule {
   width: 32px;
   height: 1px;
   margin-top: var(--space-md);
   background: color-mix(in srgb, var(--text-muted) 30%, transparent);
 }
 
-.about__ornament {
+.about-page__ornament {
   position: absolute;
   right: var(--space-xl);
   bottom: var(--space-xl);
-  font-size: clamp(4rem, 12vw, 6rem);
   color: var(--accent-red);
   opacity: 0.1;
   pointer-events: none;
+  transition: transform 220ms ease;
+  will-change: transform;
+}
+
+.about-page__ornament-glyph {
+  display: block;
+  font-size: clamp(4rem, 12vw, 6rem);
 }
 
 .about-reveal {
@@ -160,6 +173,7 @@
   transition:
     opacity 0.8s ease,
     transform 0.8s ease;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .about-reveal--visible {
@@ -168,18 +182,23 @@
 }
 
 @media (min-width: 768px) {
-  .about__inner {
+  .about-page__inner {
     grid-template-columns: 1fr 1fr;
   }
 
-  .about__visual {
+  .about-page__visual {
     border-top: none;
     border-left: 2px solid color-mix(in srgb, var(--accent-red) 20%, transparent);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-reveal {
+  .about-reveal,
+  .about-page__title,
+  .about-page__rule,
+  .about-page__visual,
+  .about-page__logo-wrap,
+  .about-page__ornament {
     opacity: 1;
     transform: none;
     transition: none;

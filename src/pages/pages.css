@@ -3,7 +3,7 @@
 }
 
 .page-section--top {
-  padding-top: calc(72px + var(--space-2xl));
+  padding-top: calc(var(--nav-height) + var(--space-2xl));
 }
 
 .page-section__cta {
@@ -23,4 +23,45 @@
 .contact-page__text {
   color: var(--text-silver);
   margin: 0;
+}
+
+.contact-methods {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.contact-method {
+  display: inline-flex;
+  align-items: center;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  background: transparent;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.contact-link:hover {
+  transform: translateY(-2px);
+  background: rgba(192,21,26,0.06);
+  color: var(--accent-red);
+}
+
+@media (max-width: 640px) {
+  .contact-page {
+    max-width: 100%;
+  }
+
+  .contact-link {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
