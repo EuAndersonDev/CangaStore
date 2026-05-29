@@ -1,0 +1,4 @@
+.section-divider span {
+  color: var(--text-muted);
+  font-size: 12px;
+}

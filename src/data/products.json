@@ -1,0 +1,74 @@
+[
+  {
+    "id": "001",
+    "name": "Anel Cangaceiro",
+    "slug": "anel-cangaceiro",
+    "category": "Anéis",
+    "price": 189.9,
+    "description": "Anel em prata 925 com detalhes inspirados no chapéu do cangaceiro nordestino. Peça única, forjada à mão.",
+    "material": "Prata 925",
+    "weight": "8g",
+    "available": true,
+    "images": ["/images/products/anel-cangaceiro.jpg"]
+  },
+  {
+    "id": "002",
+    "name": "Corrente Nordestina",
+    "slug": "corrente-nordestina",
+    "category": "Correntes",
+    "price": 249.9,
+    "description": "Corrente em prata 925 com elos trabalhados manualmente. Acabamento polido com brilho metálico.",
+    "material": "Prata 925",
+    "weight": "12g",
+    "available": true,
+    "images": ["/images/products/corrente-nordestina.jpg"]
+  },
+  {
+    "id": "003",
+    "name": "Pulseira Facas Cruzadas",
+    "slug": "pulseira-facas-cruzadas",
+    "category": "Pulseiras",
+    "price": 179.9,
+    "description": "Pulseira rígida em prata 925 com motivo das facas cruzadas do cangaço. Ajustável.",
+    "material": "Prata 925",
+    "weight": "10g",
+    "available": true,
+    "images": ["/images/products/pulseira-facas.jpg"]
+  },
+  {
+    "id": "004",
+    "name": "Brincos Estrela",
+    "slug": "brincos-estrela",
+    "category": "Brincos",
+    "price": 129.9,
+    "description": "Par de brincos com estrela de quatro pontas, referência ao chapéu do cangaceiro.",
+    "material": "Prata 925",
+    "weight": "6g",
+    "available": true,
+    "images": ["/images/products/brincos-estrela.jpg"]
+  },
+  {
+    "id": "005",
+    "name": "Pingente Lua do Sertão",
+    "slug": "pingente-lua-sertao",
+    "category": "Pingentes",
+    "price": 159.9,
+    "description": "Pingente em prata 925 em formato de lua crescente. Ideal para correntes finas.",
+    "material": "Prata 925",
+    "weight": "7g",
+    "available": true,
+    "images": ["/images/products/pingente-lua.jpg"]
+  },
+  {
+    "id": "006",
+    "name": "Conjunto Prata Sertão",
+    "slug": "conjunto-prata-sertao",
+    "category": "Conjuntos",
+    "price": 399.9,
+    "description": "Conjunto colar + brincos em prata 925. Peças harmonizadas, feitas à mão.",
+    "material": "Prata 925",
+    "weight": "22g",
+    "available": true,
+    "images": ["/images/products/conjunto-sertao.jpg"]
+  }
+]

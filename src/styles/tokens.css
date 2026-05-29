@@ -1,0 +1,48 @@
+:root {
+  --color-brand-red: #c0151a;
+  --color-brand-black: #0d0d0d;
+  --color-brand-white: #f2f0eb;
+  --color-brand-silver: #c0bdb8;
+
+  --bg-primary: #0d0d0d;
+  --bg-surface: #161616;
+  --bg-card: #1c1c1c;
+
+  --text-primary: #f2f0eb;
+  --text-muted: #888884;
+  --text-silver: #c0bdb8;
+
+  --accent-red: #c0151a;
+  --accent-red-hover: #e01a20;
+
+  --border-subtle: rgba(192, 189, 184, 0.12);
+  --border-strong: rgba(192, 189, 184, 0.35);
+
+  --whatsapp-green: #25d366;
+  --whatsapp-green-hover: #1da851;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Crimson Pro', serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --container-max: 1280px;
+  --container-padding: clamp(16px, 5vw, 80px);
+
+  --grid-products: repeat(auto-fill, minmax(280px, 1fr));
+
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+}

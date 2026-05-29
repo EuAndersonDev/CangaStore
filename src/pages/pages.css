@@ -1,0 +1,26 @@
+.page-section {
+  padding: var(--space-3xl) 0;
+}
+
+.page-section--top {
+  padding-top: calc(72px + var(--space-2xl));
+}
+
+.page-section__cta {
+  text-align: center;
+  margin-top: var(--space-2xl);
+  margin-bottom: 0;
+}
+
+.contact-page {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.contact-page__text {
+  color: var(--text-silver);
+  margin: 0;
+}

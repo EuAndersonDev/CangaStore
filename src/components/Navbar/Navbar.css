@@ -1,0 +1,134 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgb(13 13 13 / 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 72px;
+  gap: var(--space-md);
+}
+
+.navbar__left {
+  justify-self: start;
+}
+
+.navbar__center {
+  justify-self: center;
+}
+
+.navbar__right {
+  justify-self: end;
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar__link {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-silver);
+  transition: color 0.2s;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--accent-red);
+}
+
+.navbar__wa--desktop {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  justify-self: end;
+  grid-column: 3;
+}
+
+.navbar__toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  transition: transform 0.2s;
+}
+
+.navbar__mobile {
+  display: none;
+}
+
+.navbar__center-logo {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .navbar__inner {
+    grid-template-columns: 1fr auto;
+    position: relative;
+  }
+
+  .navbar__center,
+  .navbar__right .navbar__wa--desktop {
+    display: none;
+  }
+
+  .navbar__center-logo {
+    display: block;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar__left {
+    display: none;
+  }
+
+  .navbar--open .navbar__mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-lg) var(--container-padding) var(--space-xl);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .navbar__mobile-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .navbar__mobile-links a {
+    display: block;
+    padding: var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+  }
+
+  .navbar__mobile-links a:hover {
+    color: var(--accent-red);
+  }
+}
