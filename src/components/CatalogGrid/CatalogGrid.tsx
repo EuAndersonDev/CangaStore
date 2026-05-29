@@ -15,7 +15,11 @@ export function CatalogGrid() {
 
   return (
     <div className="catalog-grid">
-      <div className="filter-pills" role="tablist" aria-label="Filtrar por categoria">
+      <div
+        className="catalog-grid__filters filter-pills"
+        role="tablist"
+        aria-label="Filtrar por categoria"
+      >
         {CATEGORIES.map((cat) => (
           <button
             key={cat}

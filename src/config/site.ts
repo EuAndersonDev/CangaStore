@@ -12,7 +12,6 @@ export const CATEGORIES = [
   'Pulseiras',
   'Brincos',
   'Pingentes',
-  'Conjuntos',
 ] as const
 
 export type CategoryFilter = (typeof CATEGORIES)[number]

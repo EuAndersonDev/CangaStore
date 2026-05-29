@@ -11,6 +11,8 @@
   --text-primary: #f2f0eb;
   --text-muted: #888884;
   --text-silver: #c0bdb8;
+  --text-secondary: #c9c6c1;
+  --outline-variant: #5c403d;
 
   --accent-red: #c0151a;
   --accent-red-hover: #e01a20;
@@ -22,7 +24,8 @@
   --whatsapp-green-hover: #1da851;
 
   --font-display: 'Bebas Neue', sans-serif;
-  --font-body: 'Crimson Pro', serif;
+  --font-body: 'EB Garamond', 'Crimson Pro', serif;
+  --font-crimson: 'Crimson Pro', serif;
   --font-mono: 'Space Mono', monospace;
 
   --space-xs: 4px;

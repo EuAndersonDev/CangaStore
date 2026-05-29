@@ -21,10 +21,12 @@ export function ProductCard({ product }: ProductCardProps) {
     >
       <Link to={`/produto/${product.slug}`} className="product-card__link">
         <div className="product-card__image-wrap">
+          <span className="product-card__badge">{product.category}</span>
           <img
             src={image}
             alt={product.name}
             className="product-card__image"
+            loading="lazy"
             onError={(e) => {
               e.currentTarget.src = '/images/logo.png'
               e.currentTarget.classList.add('product-card__image--fallback')
@@ -32,7 +34,6 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         </div>
         <div className="product-card__body">
-          <span className="product-card__category">{product.category}</span>
           <h2 className="product-card__name">{product.name}</h2>
           <p className="product-card__desc">{product.description}</p>
           <p className="product-card__price">{formatCurrency(product.price)}</p>

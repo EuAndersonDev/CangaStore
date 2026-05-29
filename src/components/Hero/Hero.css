@@ -1,101 +1,215 @@
-.hero {
+.hero-legado {
   position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: calc(72px + var(--space-2xl)) 0 var(--space-2xl);
+  padding: calc(72px + 2rem) 0 var(--space-3xl);
   overflow: hidden;
   background: var(--bg-primary);
 }
 
-.hero__vignette {
+.hero-legado__metal {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 55%;
-  height: 100%;
-  background: radial-gradient(
-    ellipse at 80% 40%,
-    rgb(192 21 26 / 0.12) 0%,
-    transparent 65%
-  );
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+  will-change: transform;
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(255 255 255 / 0.03) 0%,
+      transparent 80%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 45%,
+      rgb(189 17 24 / 0.05) 50%,
+      transparent 55%
+    );
+  background-size:
+    100% 100%,
+    4px 4px;
 }
 
-.hero__knives {
+.hero-legado__leather {
   position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(280px, 40vw);
-  color: var(--text-silver);
-  opacity: 0.12;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+  opacity: 0.05;
+  background-image: url('https://www.transparenttextures.com/patterns/leather.png');
 }
 
-.hero__inner {
+.hero-legado__grid {
   position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
+  grid-template-columns: 1fr;
   gap: var(--space-2xl);
+  align-items: center;
+  width: 100%;
 }
 
-.hero__logo-wrap {
-  animation: hero-logo-in 400ms ease-out both;
-}
-
-.hero__content {
-  max-width: 640px;
-}
-
-.hero__headline {
+.hero-legado__text {
   display: flex;
   flex-direction: column;
-  font-size: clamp(3.5rem, 10vw, 6rem);
-  line-height: 0.95;
-  margin-bottom: var(--space-lg);
-}
-
-.hero__line {
-  display: block;
-  animation: hero-line-in 400ms ease-out both;
-}
-
-.hero__line--1 {
-  color: var(--text-silver);
-  animation-delay: 80ms;
-}
-
-.hero__line--2 {
-  color: var(--text-primary);
-  animation-delay: 160ms;
-}
-
-.hero__line--3 {
-  color: var(--accent-red);
-  animation-delay: 240ms;
-}
-
-.hero__subtitle {
-  font-size: 1.25rem;
-  font-style: italic;
-  color: var(--text-silver);
-  margin-bottom: var(--space-xl);
-  animation: hero-line-in 400ms ease-out 320ms both;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
   gap: var(--space-md);
-  animation: hero-line-in 400ms ease-out 400ms both;
+  animation: hero-legado-in 500ms ease-out both;
 }
 
-@keyframes hero-logo-in {
+.hero-legado__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+.hero-legado__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.hero-legado__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 36rem;
+}
+
+.hero-legado__copy p {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.hero-legado__copy strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.hero-legado__badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+.hero-legado__badge-line {
+  width: 3rem;
+  height: 1px;
+  background: var(--accent-red);
+}
+
+.hero-legado__badge-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hero-legado__visual {
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+  animation: hero-legado-zoom 600ms ease-out 120ms both;
+}
+
+.hero-legado__frame {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+}
+
+.hero-legado__frame::before {
+  content: '';
+  position: absolute;
+  inset: -1rem;
+  border: 1px solid rgb(92 64 61 / 0.5);
+  transition: border-color 0.7s ease;
+  pointer-events: none;
+}
+
+.hero-legado__frame:hover::before {
+  border-color: var(--accent-red);
+}
+
+.hero-legado__frame-corner {
+  position: absolute;
+  top: -3rem;
+  left: -3rem;
+  width: 6rem;
+  height: 6rem;
+  border-top: 2px solid var(--accent-red);
+  border-left: 2px solid var(--accent-red);
+  pointer-events: none;
+}
+
+.hero-legado__logo-box {
+  width: 100%;
+  height: 100%;
+  padding: 3rem;
+  background: var(--bg-surface);
+  border: 1px solid #5c403d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 150px #000;
+}
+
+.hero-legado__logo-box.vignette {
+  box-shadow: inset 0 0 150px #000;
+}
+
+.hero-legado__logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px rgb(189 11 24 / 0.3));
+}
+
+.hero-legado__caption {
+  position: absolute;
+  bottom: 1rem;
+  right: -2rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-primary);
+  border: 1px solid #5c403d;
+}
+
+.hero-legado__caption p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+}
+
+@keyframes hero-legado-in {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-legado-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
   }
   to {
     opacity: 1;
@@ -103,34 +217,33 @@
   }
 }
 
-@keyframes hero-line-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+@media (min-width: 1024px) {
+  .hero-legado__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .hero-legado__visual {
+    justify-content: flex-end;
   }
 }
 
 @media (max-width: 767px) {
-  .hero__inner {
-    grid-template-columns: 1fr;
-    text-align: center;
+  .hero-legado__caption {
+    right: 0;
   }
 
-  .hero__logo-wrap {
-    justify-self: center;
+  .hero-legado__frame-corner {
+    top: -1.5rem;
+    left: -1.5rem;
+    width: 4rem;
+    height: 4rem;
   }
+}
 
-  .hero__actions {
-    justify-content: center;
-  }
-
-  .hero__knives {
-    opacity: 0.06;
-    right: 50%;
-    transform: translate(50%, -50%);
+@media (prefers-reduced-motion: reduce) {
+  .hero-legado__text,
+  .hero-legado__visual {
+    animation: none;
   }
 }

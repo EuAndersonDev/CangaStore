@@ -1,39 +1,70 @@
-import { Link } from 'react-router-dom'
-import { BrandLogo } from '@/components/BrandLogo/BrandLogo'
-import { CrossedKnives } from '@/components/icons/CrossedKnives'
-import { WhatsAppButton } from '@/components/WhatsAppButton/WhatsAppButton'
-import { buildGeneralWhatsAppLink } from '@/utils/whatsapp'
+import { useMetalParallax } from '@/hooks/useMetalParallax'
 import './Hero.css'
 
 export function Hero() {
-  return (
-    <section className="hero noise-bg">
-      <div className="hero__vignette" aria-hidden="true" />
-      <CrossedKnives className="hero__knives" />
+  const metalTextureRef = useMetalParallax()
 
-      <div className="container hero__inner">
-        <div className="hero__logo-wrap">
-          <BrandLogo size="lg" showText={false} linkToHome={false} />
+  return (
+    <section className="hero-legado" aria-label="Nosso legado">
+      <div ref={metalTextureRef} className="hero-legado__metal" aria-hidden="true" />
+      <div className="hero-legado__leather" aria-hidden="true" />
+
+      <div className="container hero-legado__grid">
+        <div className="hero-legado__text">
+          <span className="hero-legado__eyebrow">Nosso Legado</span>
+
+          <h1 className="hero-legado__title">
+            RESISTÊNCIA
+            <br />
+            EM PRATA 925
+          </h1>
+
+          <div className="hero-legado__copy">
+            <p>
+              Nascida no coração do Nordeste, a{' '}
+              <strong>Canga Store</strong> não é apenas uma joalheria. É um
+              manifesto esculpido em metal. Inspiramo-nos na bravura indomável do
+              cangaço, na poética do sertão e na força da terra para criar peças
+              que carregam alma e história.
+            </p>
+            <p>
+              Cada anel, corrente e pingente é forjado manualmente por artesãos
+              que dominam o segredo da prata. Não trabalhamos com moldes
+              industriais; trabalhamos com o tempo, com o martelo e com a chama.
+              Nossas peças são cicatrizes de luxo, destinadas àqueles que não se
+              curvam.
+            </p>
+          </div>
+
+          <div className="hero-legado__badge">
+            <span className="hero-legado__badge-line" aria-hidden="true" />
+            <span className="hero-legado__badge-text">
+              Autenticidade Certificada
+            </span>
+          </div>
         </div>
 
-        <div className="hero__content">
-          <h1 className="hero__headline">
-            <span className="hero__line hero__line--1">PRATAS</span>
-            <span className="hero__line hero__line--2">FEITAS À</span>
-            <span className="hero__line hero__line--3">MÃO</span>
-          </h1>
-          <p className="hero__subtitle">
-            <em>Joias artesanais com identidade nordestina</em>
-          </p>
-          <div className="hero__actions">
-            <Link to="/catalogo" className="btn-red">
-              VER CATÁLOGO
-            </Link>
-            <WhatsAppButton
-              href={buildGeneralWhatsAppLink()}
-              label="FALAR NO WHATSAPP"
-              variant="outline"
-            />
+        <div className="hero-legado__visual">
+          <div className="hero-legado__frame">
+            <div className="hero-legado__frame-corner" aria-hidden="true" />
+            <div className="hero-legado__logo-box vignette">
+              <img
+                src="/images/logo.png"
+                alt="Logo Canga Store"
+                className="hero-legado__logo-img"
+                onError={(e) => {
+                  const img = e.currentTarget
+                  if (!img.src.endsWith('logo.jpg')) img.src = '/images/logo.jpg'
+                }}
+              />
+            </div>
+            <div className="hero-legado__caption">
+              <p>
+                EST. 2024
+                <br />
+                NORDESTE BRASILEIRO
+              </p>
+            </div>
           </div>
         </div>
       </div>

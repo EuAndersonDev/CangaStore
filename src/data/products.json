@@ -5,70 +5,84 @@
     "slug": "anel-cangaceiro",
     "category": "Anéis",
     "price": 189.9,
-    "description": "Anel em prata 925 com detalhes inspirados no chapéu do cangaceiro nordestino. Peça única, forjada à mão.",
+    "description": "Anel em prata 925 com detalhes inspirados no chapéu do cangaceiro nordestino. Cada peça é única, forjada à mão por artesãos do sertão pernambucano. Apresenta relevos geométricos que reproduzem os enfeites em forma de estrela característicos do couro cangaceiro.",
     "material": "Prata 925",
     "weight": "8g",
     "available": true,
-    "images": ["/images/products/anel-cangaceiro.jpg"]
+    "images": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAm7H9s9QJ96twqkWaJuKhME6BmDYo2Oh9g-7C7zEg4beh4T_8gnr8F7_cPXLJC9w4fZFxYojBR-pGJZZGVbv0Lm7krPDeeqhp6kDAzFnxkEIWBtu_Cgefya3h-CF4fslPY6KFeDXTqYQ91Aems5xSJvKXmV5v0qtmbFxBolsu1ISFvxEskf_N2JW8n4HolY_l0x_efUSglq2-_y7FvwXjvch7c43ARbAVXXVLbhTADyQO2h6ivZfjxDDZyTWPGusOa5LmvlTqAqGM",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuD23Xt0uEUjDVUXGzHwtIgqb1WinxTzIScr5zW8j9Px42Q0-qgCti18qT5o2mZ8lurN2mU7JI-Ltz1S5MmSi4Rg7VhsUMIqDkQMrcppLqxzN1l3iGs2bITNohAPn5cVzyGjv3r_NXsb-1xevD7XP2w43BE5HyT_Id_aeFFvmX6-m7yP8s2LI0NUTxJgeHoyUulpCf0Uu8PQOwtlb1seqPo67t2RgQgdTmMkFOAX0SnyKNiBG0q5h_QhTKEc8Fzcc8t24rhfeugaAD0",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCzf0NsFxcwGEa4dRz_AC9zpETDu0cazfdoptypnU-5rvwR5Rzu1BCS4EdqRoTqMdeCJdh0WGXSxZ9bmb6lIoPlEKqGe4nJoepjNtSP6ZqlP15I5Rhy7kiiMqzWVp33jqr0GWY9TKsXJipYKWxXeW5qoHdk7zNdOmYoVlU5cS2vOqoySCU4yWoAutczylLoelom18IZEe_3-MHm7cwmOBB4bj75hRP5tA9sD1drEoxxxHHerhUfR7y9VqsWWbrmjM-QUjUIS5sid9I"
+    ]
   },
   {
     "id": "002",
-    "name": "Corrente Nordestina",
-    "slug": "corrente-nordestina",
+    "name": "Corrente Lampião",
+    "slug": "corrente-lampiao",
     "category": "Correntes",
-    "price": 249.9,
-    "description": "Corrente em prata 925 com elos trabalhados manualmente. Acabamento polido com brilho metálico.",
+    "price": 320,
+    "description": "Elos robustos que remetem à força do Rei do Cangaço. Prata maciça com polimento manual.",
     "material": "Prata 925",
     "weight": "12g",
     "available": true,
-    "images": ["/images/products/corrente-nordestina.jpg"]
+    "images": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAoF4aConTKy7BJBRUhva1xG8zmraeI0JBSYRCTfu3HfcelUDBLTkScpEtBPsYshiNnXFbDkLBvKDZfTiokypGHTyYhN5Fhv3TN-fV5r1e5RkUGrUI-fSa1HbEpgVZY3BZFCzbPZ3CTLcA75K56QwgVlDzaHpgokJAe1VS0qMZBL5YNztJRPcP1ufsTQGJk7c6VcknFM6GWbf9F1-WNX08xzKynG2-1AbyHndsQFJNhrFa8puzFj6q5U8l_WKaCZM3UOuvl24MmvRc"
+    ]
   },
   {
     "id": "003",
-    "name": "Pulseira Facas Cruzadas",
-    "slug": "pulseira-facas-cruzadas",
+    "name": "Pulseira Sertão",
+    "slug": "pulseira-sertao",
     "category": "Pulseiras",
-    "price": 179.9,
-    "description": "Pulseira rígida em prata 925 com motivo das facas cruzadas do cangaço. Ajustável.",
+    "price": 145,
+    "description": "Textura que mimetiza o solo seco nordestino, capturando a beleza na resiliência.",
     "material": "Prata 925",
     "weight": "10g",
     "available": true,
-    "images": ["/images/products/pulseira-facas.jpg"]
+    "images": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCL27rwqNjBvLUuyoMRCKTKyUFjOhVcv_XLygpLCJR0MGkLj3h-UQysulYE8m-HK02y2mjD7WQgrCNO74jFXcxTWiX7mdmgBbjncrcg6QWodn8R4SK82iJh0Tt_pfAwZRnYmwcuQuAAwBPbHA0jxNOOQROwj56hk3z_SD_UjVj-F5pA3gM9Bp2xmYPd2DG7p6eqtLgClyNCg2v40t2E1Z03t1N7bb1q4lpKqzBfZo5SNDTR0152A7a6yjpoX4qjIi3YCrnpEp2nT5s"
+    ]
   },
   {
     "id": "004",
-    "name": "Brincos Estrela",
-    "slug": "brincos-estrela",
+    "name": "Brinco Estrela",
+    "slug": "brinco-estrela",
     "category": "Brincos",
-    "price": 129.9,
-    "description": "Par de brincos com estrela de quatro pontas, referência ao chapéu do cangaceiro.",
+    "price": 98,
+    "description": "Inspirado no chapéu de couro estrelado, um símbolo de proteção e fé no Nordeste.",
     "material": "Prata 925",
     "weight": "6g",
     "available": true,
-    "images": ["/images/products/brincos-estrela.jpg"]
+    "images": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCLWikI3skcTK4UVLPt2i17J3XOUYvYKLogT8o_AX-7xh_MC5iqLSaJ3pjUq54GBs5nnJaKDee3Ji-9ph8xxCjzrYp_ajZYMJg_-SftKczur2ok_rgba8cLQd5CBoRjDXDxcGIQeoZohGNbdvpwNBaBAT2RNCHAO54Mje-p2LT5OniyENYyKQUKTp68g-HgYO6dVquJmXiweha_bLlQ1q2Uw6_mL9trhGoC28Z4FXlw_9fAIv77E2FgEuzg0AdJ6M0zzN6fkGaYars"
+    ]
   },
   {
     "id": "005",
-    "name": "Pingente Lua do Sertão",
-    "slug": "pingente-lua-sertao",
-    "category": "Pingentes",
-    "price": 159.9,
-    "description": "Pingente em prata 925 em formato de lua crescente. Ideal para correntes finas.",
+    "name": "Anel Sol Nordestino",
+    "slug": "anel-sol-nordestino",
+    "category": "Anéis",
+    "price": 210,
+    "description": "A força do sol que ilumina a caatinga, eternizado em uma peça de design arrojado.",
     "material": "Prata 925",
-    "weight": "7g",
+    "weight": "9g",
     "available": true,
-    "images": ["/images/products/pingente-lua.jpg"]
+    "images": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCIxOF00jDSflUMm92O7x3SNxmsROs2BbXSbzQxYBC7RBsZC1ojS5XNmZkBE9U_JP9hVuiIKXo5sHrsHNHv_sEUlPpEFxzaaQpt1telSQWY_14UUYYBGdxwcbv0q6l4wHh9YRtun1c17nVV4JI2HY1XEUr0XZqbFrd1d9JOOSgpheVUUMjzziP6ccvPIhYaPyeqa46UCqi3Mc4RVtH9v-fScdmPsST8Jw07GlvoUFcwMDupbfFZBnQXUvbhmgjsxZKQ2mgrEfwDuhc"
+    ]
   },
   {
     "id": "006",
-    "name": "Conjunto Prata Sertão",
-    "slug": "conjunto-prata-sertao",
-    "category": "Conjuntos",
-    "price": 399.9,
-    "description": "Conjunto colar + brincos em prata 925. Peças harmonizadas, feitas à mão.",
+    "name": "Pingente Cruz do Sertão",
+    "slug": "pingente-cruz-sertao",
+    "category": "Pingentes",
+    "price": 75,
+    "description": "Um amuleto de proteção com acabamento rústico e carregado de simbolismo.",
     "material": "Prata 925",
-    "weight": "22g",
+    "weight": "7g",
     "available": true,
-    "images": ["/images/products/conjunto-sertao.jpg"]
+    "images": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuBty6gPCh0hVtnWENY_GbZ9vfZlG50bnpLGB4LC8TsJvDfY43VQE7-Zy44-wAi5kUP7nKkgFTqCYDXs5x5SyNr_95MgEwXosHL4wq61Or36RHN6fb-XyfLdaMYAzSKDKHb0H_uBDTxbXogrvWysVViA8KMrctbd4c5f_O8kK64KoZ45xP9uEfUv5SEVFkvNZhwooai1z0mcor9eAbGwIcwJ5sl3T6WxTlXyclMRVoe_UQRRPoMCbgHc5byC6Tcd5TBhLjBVIS6VzMI"
+    ]
   }
 ]

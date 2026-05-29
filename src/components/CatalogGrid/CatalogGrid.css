@@ -4,6 +4,14 @@
   gap: var(--space-xl);
 }
 
+.catalog-grid__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid rgb(92 64 61 / 0.3);
+}
+
 .catalog-grid__empty {
   text-align: center;
   color: var(--text-muted);

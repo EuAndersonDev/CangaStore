@@ -4,7 +4,7 @@ import './BrandLogo.css'
 
 interface BrandLogoProps {
   showText?: boolean
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
   linkToHome?: boolean
 }
 
