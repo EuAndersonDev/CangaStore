@@ -8,15 +8,18 @@ interface WhatsAppButtonProps {
   fullWidth?: boolean
   large?: boolean
   className?: string
+  /** Texto para leitor de tela, quando o rótulo visível não basta. */
+  ariaLabel?: string
 }
 
 export function WhatsAppButton({
   href,
-  label = 'ENVIAR NO WHATSAPP',
+  label = 'COMPRAR NO WHATSAPP',
   variant = 'solid',
   fullWidth = false,
   large = false,
   className = '',
+  ariaLabel,
 }: WhatsAppButtonProps) {
   return (
     <a
@@ -32,7 +35,7 @@ export function WhatsAppButton({
       ]
         .filter(Boolean)
         .join(' ')}
-      aria-label={label}
+      aria-label={ariaLabel ?? label}
     >
       <WhatsAppIcon size={22} />
       {label}

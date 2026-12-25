@@ -1,5 +1,4 @@
 .footer {
-  margin-top: var(--space-3xl);
   border-top: 1px solid rgba(172, 136, 132, 0.3);
   background:
     radial-gradient(circle at top, rgb(192 21 26 / 0.08), transparent 38%),
@@ -229,5 +228,18 @@
 
   .footer__contact-band {
     padding: 48px 0;
+  }
+}
+
+/* Espaço para o botão flutuante não cobrir os links legais */
+@media (min-width: 901px) {
+  .footer__bottom {
+    padding-right: 72px;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer__bottom {
+    padding-bottom: 96px;
   }
 }

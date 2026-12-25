@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { BrandLogo } from "@/components/BrandLogo/BrandLogo";
+import { BagIcon } from "@/components/icons/BagIcon";
+import { useBag } from "@/bag/bag";
 import { WhatsAppButton } from "@/components/WhatsAppButton/WhatsAppButton";
 import { buildGeneralWhatsAppLink } from "@/utils/whatsapp";
 import "./Navbar.css";
@@ -16,6 +18,7 @@ const links = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const bag = useBag();
 
   useEffect(() => {
     const updateScrolled = () => {
@@ -38,7 +41,7 @@ export function Navbar() {
         </div>
 
         <div className="navbar__center-logo">
-          <BrandLogo size="sm" linkToHome={false} />
+          <BrandLogo size="sm" />
         </div>
 
         <nav className="navbar__center" aria-label="Principal">
@@ -61,6 +64,19 @@ export function Navbar() {
         </nav>
 
         <div className="navbar__right">
+          <button
+            type="button"
+            className="navbar__bag"
+            onClick={bag.open}
+            aria-label={`Abrir sacola, ${bag.count} ${bag.count === 1 ? "peça" : "peças"}`}
+          >
+            <BagIcon />
+            {bag.count > 0 && (
+              <span key={bag.count} className="navbar__bag-count">
+                {bag.count}
+              </span>
+            )}
+          </button>
           <WhatsAppButton
             href={buildGeneralWhatsAppLink()}
             label="WhatsApp"
@@ -82,7 +98,6 @@ export function Navbar() {
       </div>
 
       <div className="navbar__mobile">
-        <BrandLogo size="sm" linkToHome={false} />
         <nav aria-label="Menu mobile">
           <ul className="navbar__mobile-links">
             {links.map(({ to, label, end }) => (

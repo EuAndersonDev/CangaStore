@@ -1,0 +1,17 @@
+.product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-image--empty {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #2a2828, var(--bg-surface) 70%);
+}
+
+.product-image--empty .medallion {
+  width: 46%;
+  opacity: 0.75;
+}

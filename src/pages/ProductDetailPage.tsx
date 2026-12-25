@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useBag } from "@/bag/bag";
+import { BagIcon } from "@/components/icons/BagIcon";
+import { ProductCard } from "@/components/ProductCard/ProductCard";
+import { ProductImage } from "@/components/ProductImage/ProductImage";
 import { WhatsAppButton } from "@/components/WhatsAppButton/WhatsAppButton";
-import { getProductBySlug } from "@/data/products";
+import { getProductBySlug, products } from "@/data/products";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { formatCurrency } from "@/utils/formatCurrency";
 import { buildProductWhatsAppLink } from "@/utils/whatsapp";
 import "./pages.css";
 import "./ProductDetailPage.css";
+
+/** Numeração brasileira de aros. */
+const RING_SIZES = Array.from({ length: 23 }, (_, i) => String(i + 10));
 
 function ShippingIcon() {
   return (
@@ -38,8 +46,15 @@ export function ProductDetailPage() {
   const product = slug ? getProductBySlug(slug) : undefined;
   const [activeImage, setActiveImage] = useState(0);
 
+  const [swapped, setSwapped] = useState(false);
+  const [size, setSize] = useState("");
+  const { add } = useBag();
+  useDocumentTitle(product?.name);
+
   useEffect(() => {
     setActiveImage(0);
+    setSwapped(false);
+    setSize("");
   }, [slug]);
 
   if (!product) {
@@ -47,8 +62,7 @@ export function ProductDetailPage() {
       <section className="page-section page-section--top">
         <div className="container" style={{ textAlign: "center" }}>
           <h1 className="section-title">PRODUTO NÃO ENCONTRADO</h1>
-          <Link to="/catalogo" className="product-detail__back-btn">
-            <span aria-hidden>←</span>
+          <Link to="/catalogo" className="btn-red">
             VOLTAR AO CATÁLOGO
           </Link>
         </div>
@@ -56,117 +70,149 @@ export function ProductDetailPage() {
     );
   }
 
-  const images =
-    product.images.length > 0 ? product.images : ["/images/logo.png"];
+  const { images } = product;
+  const isRing = product.category === "Anéis";
+  const related = products
+    .filter((p) => p.slug !== product.slug && p.category !== product.category)
+    .slice(0, 3);
+
+  const buyButton = (
+    <WhatsAppButton
+      href={buildProductWhatsAppLink(product, size)}
+      label={product.available ? "COMPRAR NO WHATSAPP" : "CONSULTAR"}
+      fullWidth
+      large
+    />
+  );
 
   return (
-    <section className="product-detail page-section page-section--top">
-      <div className="container product-detail__shell">
-        <div className="product-detail__grid">
-          <div className="product-detail__gallery">
-            <div className="product-detail__main-image">
-              <img
-                src={images[activeImage]}
-                alt={product.name}
-                onError={(e) => {
-                  e.currentTarget.src = "/images/logo.png";
-                }}
-              />
-              <div className="product-detail__main-image-overlay" aria-hidden />
+    <>
+      <section className="product-detail">
+        <div className="container">
+          <Link
+            to="/catalogo"
+            className="product-detail__back"
+            viewTransition
+          >
+            Voltar ao catálogo
+          </Link>
+
+          <div className="product-detail__grid">
+            <div className="product-detail__gallery">
+              <div
+                className={`product-detail__main-image${swapped ? " product-detail__main-image--swapped" : ""}`}
+              >
+                <ProductImage
+                  key={images[activeImage]}
+                  src={images[activeImage]}
+                  alt={product.name}
+                  eager
+                />
+              </div>
+
+              {images.length > 1 && (
+                <div className="product-detail__thumbs">
+                  {images.map((src, i) => (
+                    <button
+                      key={src}
+                      type="button"
+                      className={`product-detail__thumb${i === activeImage ? " product-detail__thumb--active" : ""}`}
+                      onClick={() => {
+                        setActiveImage(i);
+                        setSwapped(true);
+                      }}
+                      aria-label={`Ver imagem ${i + 1} de ${images.length}`}
+                      aria-pressed={i === activeImage}
+                    >
+                      <ProductImage src={src} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
-            <div className="product-detail__thumbs">
-              {images.map((src, i) => (
-                <button
-                  key={`${product.slug}-${src}`}
-                  type="button"
-                  className={`product-detail__thumb${i === activeImage ? " product-detail__thumb--active" : ""}`}
-                  onClick={() => setActiveImage(i)}
-                  aria-label={`Ver imagem ${i + 1} de ${images.length}`}
-                  aria-pressed={i === activeImage}
-                >
-                  <img src={src} alt="" />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="product-detail__info">
-            <span className="product-detail__category">{product.category}</span>
-            <h1 className="product-detail__name">{product.name}</h1>
-            <div className="product-detail__rule" aria-hidden />
-
-            <p className="product-detail__desc">{product.description}</p>
-
-            <div
-              className="product-detail__tags"
-              aria-label="Características do produto"
-            >
-              <span className="product-detail__tag">
-                <span aria-hidden>✦</span> {product.material.toUpperCase()}
-              </span>
-              <span className="product-detail__tag">
-                <span aria-hidden>✦</span> FEITA À MÃO
-              </span>
-              <span className="product-detail__tag">
-                <span aria-hidden>✦</span> {product.weight.toUpperCase()}
-              </span>
-            </div>
-
-            <div className="product-detail__price-block">
-              <span className="product-detail__price-label">VALOR</span>
+            <div className="product-detail__info">
+              <h1 className="product-detail__name">{product.name}</h1>
               <p className="product-detail__price">
                 {formatCurrency(product.price)}
               </p>
-            </div>
+              <p className="product-detail__desc">{product.description}</p>
 
-            <div className="product-detail__actions">
-              <WhatsAppButton
-                href={buildProductWhatsAppLink(product)}
-                label="ENVIAR NO WHATSAPP"
-                fullWidth
-                large
-              />
-              <Link to="/catalogo" className="product-detail__back-btn">
-                <span className="product-detail__back-arrow" aria-hidden>
-                  ←
-                </span>
-                VOLTAR AO CATÁLOGO
-              </Link>
-            </div>
+              <dl className="product-detail__specs">
+                <div>
+                  <dt>Material</dt>
+                  <dd>{product.material}</dd>
+                </div>
+                <div>
+                  <dt>Peso</dt>
+                  <dd>{product.weight}</dd>
+                </div>
+                <div>
+                  <dt>Acabamento</dt>
+                  <dd>Feito à mão</dd>
+                </div>
+              </dl>
 
-            <div className="product-detail__meta">
-              <div className="product-detail__meta-item">
-                <ShippingIcon />
-                <div>
-                  <div className="product-detail__meta-title">FRETE</div>
-                  <div className="product-detail__meta-desc">
-                    Envio para todo Brasil
-                  </div>
-                </div>
+              {isRing && product.available && (
+                <label className="product-detail__size">
+                  Seu aro
+                  <select
+                    value={size}
+                    onChange={(e) => setSize(e.target.value)}
+                  >
+                    <option value="">Não sei, quero ajuda</option>
+                    {RING_SIZES.map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              <div className="product-detail__actions">
+                <div className="product-detail__buy">{buyButton}</div>
+                {product.available && (
+                  <button
+                    type="button"
+                    className="product-detail__add"
+                    onClick={() => add(product.slug, size)}
+                  >
+                    <BagIcon /> COLOCAR NA SACOLA
+                  </button>
+                )}
               </div>
-              <div className="product-detail__meta-item">
-                <CertificateIcon />
-                <div>
-                  <div className="product-detail__meta-title">GARANTIA</div>
-                  <div className="product-detail__meta-desc">
-                    Certificado Prata 925
-                  </div>
-                </div>
-              </div>
+
+              <ul className="product-detail__meta">
+                <li>
+                  <ShippingIcon /> Envio para todo o Brasil
+                </li>
+                <li>
+                  <CertificateIcon /> Certificado Prata 925
+                </li>
+              </ul>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="product-detail__sticky-wa">
-        <WhatsAppButton
-          href={buildProductWhatsAppLink(product)}
-          label="ENVIAR NO WHATSAPP"
-          fullWidth
-          large
-        />
-      </div>
-    </section>
+        <div className="product-detail__sticky-wa">{buyButton}</div>
+      </section>
+
+      <section className="related" aria-labelledby="related-title">
+        <div className="container">
+          <h2 id="related-title">Para usar junto</h2>
+          <div className="product-grid">
+            {related.map((item, i) => (
+              <ProductCard
+                key={item.id}
+                product={item}
+                revealDelay={i * 90}
+                morph={false}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -60,7 +60,7 @@
   font-family: var(--font-display);
   font-size: 18px;
   letter-spacing: 0.05em;
-  color: #fff;
+  color: #06210f; /* branco sobre este verde não passa em contraste AA */
   background: var(--whatsapp-green);
   border-radius: var(--radius-md);
   transition:
@@ -85,7 +85,7 @@
 
 .btn-whatsapp--outline:hover {
   background: var(--whatsapp-green);
-  color: #fff;
+  color: #06210f;
 }
 
 .btn-whatsapp--full {
@@ -193,6 +193,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
+    opacity: 1;
     transition: none;
     transform: none;
   }

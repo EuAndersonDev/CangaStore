@@ -1,23 +1,26 @@
-import { useInView } from "@/hooks/useInView";
 import { CatalogGrid } from "@/components/CatalogGrid/CatalogGrid";
-import "@/styles/ui.css";
+import { Medallion } from "@/components/Medallion/MedallionArt";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 import "./pages.css";
 import "./CatalogPage.css";
 
 export function CatalogPage() {
-  const { ref, inView } = useInView<HTMLElement>(0.18);
+  const ref = useScrollProgress<HTMLElement>("pass");
+  useDocumentTitle("Catálogo");
 
   return (
-    <section
-      ref={ref}
-      className={`page-section page-section--top catalog-page reveal${
-        inView ? " reveal--visible" : ""
-      }`}
-    >
+    <section ref={ref} className="catalog-page">
+      <div className="catalog-page__medal" aria-hidden="true">
+        <Medallion />
+      </div>
       <div className="container">
         <header className="catalog-page__header">
           <h1 className="catalog-page__title">Catálogo</h1>
-          <div className="catalog-page__rule" aria-hidden />
+          <p>
+            Prata 925 feita à mão. Enviamos para todo o Brasil, com pedido pelo
+            WhatsApp.
+          </p>
         </header>
         <CatalogGrid />
       </div>

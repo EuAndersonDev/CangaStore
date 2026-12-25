@@ -1,0 +1,118 @@
+.strip {
+  --card: min(82vw, 340px);
+  padding: var(--space-2xl) 0;
+}
+
+.strip__viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-padding);
+  scrollbar-width: none;
+}
+
+.strip__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.strip__track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding-inline: var(--container-padding);
+}
+
+.strip__intro {
+  position: sticky;
+  left: var(--container-padding);
+  width: calc(100vw - var(--container-padding) * 2);
+  margin-right: calc((100vw - var(--container-padding) * 2 + 20px) * -1);
+}
+
+.strip__intro h2 {
+  font-size: clamp(3rem, 6.4vw, 5.75rem);
+  line-height: 0.9;
+}
+
+.strip__intro p {
+  max-width: 30ch;
+  margin: 16px 0 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.strip__item,
+.strip__more {
+  flex: none;
+  width: var(--card);
+  scroll-snap-align: start;
+}
+
+.strip__item {
+  display: flex;
+}
+
+.strip__item .product-card {
+  width: 100%;
+}
+
+.strip__more {
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl);
+  border: 2px dashed var(--accent-red);
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: background 220ms ease-out;
+}
+
+.strip__more:hover {
+  background: var(--accent-red);
+}
+
+/* Celular: título em cima, carrossel embaixo */
+.strip__track {
+  padding-top: 196px;
+}
+
+.strip__intro {
+  height: 0;
+  transform: translateY(-196px);
+}
+
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .strip {
+    --card: clamp(270px, 46vh, 400px);
+    height: calc(100vh + var(--distance, 0px));
+    padding: 0;
+  }
+
+  .strip__viewport {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    padding-top: var(--nav-height);
+    overflow: clip;
+  }
+
+  .strip__track {
+    align-items: stretch;
+    gap: 28px;
+    padding-top: 0;
+    transform: translate3d(calc(var(--p, 0) * var(--distance, 0px) * -1), 0, 0);
+  }
+
+  .strip__intro {
+    position: static;
+    align-self: center;
+    width: clamp(300px, 32vw, 440px);
+    height: auto;
+    margin-right: 0;
+    transform: none;
+  }
+}

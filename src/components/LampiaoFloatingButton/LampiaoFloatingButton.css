@@ -3,8 +3,8 @@
   right: 16px;
   bottom: 16px;
   z-index: 260;
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -22,8 +22,8 @@
 }
 
 .lampiao-floating__icon {
-  width: 52px;
-  height: 52px;
+  width: 42px;
+  height: 42px;
   display: block;
 }
 
@@ -63,13 +63,13 @@
   .lampiao-floating {
     right: 12px;
     bottom: 12px;
-    width: 80px;
-    height: 80px;
+    width: 60px;
+    height: 60px;
   }
 
   .lampiao-floating__icon {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
   }
 
   .lampiao-modal-overlay {
@@ -81,5 +81,12 @@
   .lampiao-modal {
     width: 100%;
     height: auto;
+  }
+}
+
+/* No celular, a barra de compra do produto fica livre embaixo do botão */
+@media (max-width: 767px) {
+  body:has(.product-detail__sticky-wa) .lampiao-floating {
+    bottom: 104px;
   }
 }

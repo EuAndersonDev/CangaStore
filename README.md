@@ -117,12 +117,24 @@ Os produtos estão em `src/data/products.json`. Para atualizar catálogo, edite 
 - `ProductCard` — cartão de produto reutilizável
 - `ProductDetailPage` — detalhe singular do produto
 - `WhatsAppButton` — botão para iniciar conversa no WhatsApp
+- `BagDrawer` + `src/bag/` — sacola salva no navegador, vira um pedido único no WhatsApp
+- `CollectionStrip` — vitrine da home que anda de lado com a rolagem
+- `Forge` — medalha forjada conforme a rolagem
+- `Medallion` — medalha do chapéu do logo em SVG (também substitui foto que falhar)
 
 Veja os componentes em `src/components/` para detalhes de implementação.
 
 ## Estilo e tokens
 
 Estilos globais e tokens estão em `src/styles/` (`tokens.css`, `global.css`, `ui.css`). A arquitetura CSS é baseada em CSS puro com classes utilitárias e componentes isolados.
+
+## Animações de rolagem
+
+`useScrollProgress` escreve o progresso (0 a 1) na variável CSS `--p` da seção, e o CSS decide o que animar. Sem biblioteca externa. Com `prefers-reduced-motion`, as seções fixas viram conteúdo normal.
+
+Use `overflow: clip` (nunca `hidden`) nos elementos em volta dessas seções, senão o `position: sticky` para de funcionar.
+
+O filtro do catálogo fica na URL, então dá para divulgar links como `/catalogo?categoria=Pulseiras`.
 
 ## Acessibilidade
 

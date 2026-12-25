@@ -4,6 +4,7 @@
   left: 0;
   right: 0;
   z-index: 200;
+  view-transition-name: navbar;
   background: rgb(13 13 13 / 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
@@ -29,6 +30,7 @@
 }
 
 .navbar__left {
+  display: flex;
   justify-self: start;
 }
 
@@ -38,6 +40,48 @@
 
 .navbar__right {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.navbar__bag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-primary);
+  transition: transform 180ms ease-out;
+}
+
+.navbar__bag:hover {
+  transform: translateY(-2px);
+}
+
+.navbar__bag-count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent-red);
+  animation: bag-stamp 320ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes bag-stamp {
+  from {
+    transform: scale(2.2);
+    opacity: 0;
+  }
 }
 
 .navbar__links {
@@ -71,7 +115,7 @@
 
 .navbar__link:hover,
 .navbar__link--active {
-  color: var(--accent-red);
+  color: var(--text-primary);
 }
 
 .navbar__link:hover::after,
@@ -133,7 +177,7 @@
   }
 
   .navbar__center-logo {
-    display: block;
+    display: flex;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -141,6 +185,12 @@
 
   .navbar__toggle {
     display: flex;
+    grid-column: auto;
+  }
+
+  .navbar__right {
+    justify-self: start;
+    margin-left: -10px;
   }
 
   .navbar__left {
@@ -192,5 +242,12 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Tablet em pé: o botão não cabe ao lado dos links */
+@media (min-width: 768px) and (max-width: 919px) {
+  .navbar .navbar__wa--desktop {
+    display: none;
   }
 }

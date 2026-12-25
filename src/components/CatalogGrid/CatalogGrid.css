@@ -1,23 +1,46 @@
-.catalog-grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.catalog-grid__filters {
+.catalog-grid__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  padding: var(--space-md) 0 var(--space-lg);
-  border-bottom: 1px solid rgb(92 64 61 / 0.3);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
-.catalog-grid__filters .filter-pill {
-  border-radius: var(--radius-pill);
+.catalog-grid__bar .filter-pills {
+  min-width: 0;
+  max-width: 100%;
+  padding-bottom: 0;
+}
+
+.catalog-grid__bar .filter-pill {
+  min-height: 44px;
+  padding-inline: 20px;
+}
+
+.catalog-grid__sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.catalog-grid__sort select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.catalog-grid .product-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
 }
 
 .catalog-grid__empty {
+  padding: var(--space-3xl) 0;
   text-align: center;
   color: var(--text-muted);
-  padding: var(--space-3xl) 0;
 }
