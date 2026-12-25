@@ -1,16 +1,20 @@
-import { Link } from 'react-router-dom'
-import '@/styles/ui.css'
-import './pages.css'
+import { Link } from "react-router-dom";
+import { InfoPage } from "@/components/InfoPage/InfoPage";
 
 export function NotFoundPage() {
   return (
-    <section className="page-section page-section--top">
-      <div className="container" style={{ textAlign: 'center' }}>
-        <h1 className="section-title">PÁGINA NÃO ENCONTRADA</h1>
-        <Link to="/" className="btn-red">
-          VOLTAR AO INÍCIO
+    <InfoPage
+      title="Página não encontrada"
+      lead="O endereço pode ter mudado ou a peça saiu do catálogo."
+    >
+      <div className="info__actions">
+        <Link to="/catalogo" className="btn-red">
+          VER CATÁLOGO
+        </Link>
+        <Link to="/" className="info__link">
+          Voltar ao início
         </Link>
       </div>
-    </section>
-  )
+    </InfoPage>
+  );
 }

@@ -2,14 +2,14 @@
   display: grid;
   grid-template-rows: auto 1fr auto auto;
   height: 100%;
-  background: #17191d;
+  background: var(--bg-surface);
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 16px;
   overflow: hidden;
 }
 
 .lampiao-chat--fullscreen {
-  min-height: calc(100dvh - var(--nav-height) - 32px);
+  height: calc(100dvh - var(--nav-height) - 32px);
 }
 
 .lampiao-chat__header {
@@ -18,11 +18,15 @@
   gap: 2px;
   padding: 14px 16px;
   color: #f2f2f2;
-  background: linear-gradient(145deg, #c51627, #991120);
+  background: var(--accent-red);
 }
 
 .lampiao-chat__header strong {
-  font-size: 1.35rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.04em;
 }
 
 .lampiao-chat__header span {
@@ -50,7 +54,7 @@
   gap: 10px;
   align-content: start;
   overflow-y: auto;
-  background: linear-gradient(180deg, #1f2227 0%, #17191d 100%);
+  background: var(--bg-surface);
 }
 
 .lampiao-chat__bubble {
@@ -65,21 +69,24 @@
 .lampiao-chat__bubble--assistant {
   justify-self: start;
   color: #f0f0f0;
-  background: rgb(255 255 255 / 9%);
-  border: 1px solid rgb(255 255 255 / 12%);
+  background: #2a2828;
 }
 
 .lampiao-chat__bubble--user {
   justify-self: end;
   color: #fff;
-  background: linear-gradient(145deg, #c51627, #991120);
-  border: 1px solid rgb(255 255 255 / 20%);
+  background: var(--accent-red);
 }
 
 .lampiao-chat__typing,
 .lampiao-chat__error {
   margin: 0;
   font-size: 0.95rem;
+}
+
+.lampiao-chat__error a {
+  color: var(--text-primary);
+  text-decoration: underline;
 }
 
 .lampiao-chat__typing {
@@ -96,7 +103,7 @@
   gap: 8px;
   padding: 10px 12px;
   border-top: 1px solid rgb(255 255 255 / 10%);
-  background: #181b20;
+  background: var(--bg-card);
 }
 
 .lampiao-chat__chip {
@@ -114,12 +121,12 @@
   gap: 8px;
   padding: 10px 12px 12px;
   border-top: 1px solid rgb(255 255 255 / 10%);
-  background: #181b20;
+  background: var(--bg-card);
 }
 
 .lampiao-chat__input {
   border: 1px solid rgb(255 255 255 / 18%);
-  background: #0f1114;
+  background: var(--bg-primary);
   color: #fff;
   border-radius: 10px;
   padding: 10px 12px;
@@ -133,7 +140,7 @@
 .lampiao-chat__send {
   border: 1px solid rgb(255 255 255 / 22%);
   border-radius: 10px;
-  background: linear-gradient(145deg, #d71a2d, #a51220);
+  background: var(--accent-red);
   color: #fff;
   padding: 10px 14px;
   font-size: 1rem;
@@ -144,10 +151,6 @@
 }
 
 @media (max-width: 767px) {
-  .lampiao-chat__header strong {
-    font-size: 1.2rem;
-  }
-
   .lampiao-chat__header span {
     font-size: 0.95rem;
   }

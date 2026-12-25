@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
+import { InfoPage, InfoSection } from "@/components/InfoPage/InfoPage";
 import { WhatsAppButton } from "@/components/WhatsAppButton/WhatsAppButton";
 import { buildGeneralWhatsAppLink } from "@/utils/whatsapp";
-import "./InfoPages.css";
 
-const privacyItems = [
+const sections = [
   {
     title: "Quais dados a gente recebe",
     text: "Nome, telefone, perfil social, medida e informações que você compartilha ao pedir contato ou orçamento.",
@@ -11,6 +11,10 @@ const privacyItems = [
   {
     title: "Para que usamos esses dados",
     text: "Atender você, confirmar pedidos, enviar informações sobre a peça e acompanhar o pós-venda quando necessário.",
+  },
+  {
+    title: "Sua sacola",
+    text: "As peças que você coloca na sacola ficam salvas só no seu navegador. A gente recebe a lista apenas quando você envia o pedido pelo WhatsApp.",
   },
   {
     title: "Serviços de terceiros",
@@ -24,57 +28,35 @@ const privacyItems = [
 
 export function PrivacyPage() {
   return (
-    <section className="info-page noise-bg" aria-labelledby="privacy-title">
-      <div className="info-page__grain" aria-hidden="true" />
-
-      <div className="container info-page__shell">
-        <header className="info-page__hero">
-          <span className="info-page__eyebrow">Proteção de dados</span>
-          <h1 id="privacy-title" className="info-page__title">
-            Privacidade
-          </h1>
-          <p className="info-page__lead">
-            Entenda como tratamos os dados compartilhados durante o atendimento.
-          </p>
-        </header>
-
-        <div className="info-page__grid">
-          <div className="info-card">
-            <ul className="info-list">
-              {privacyItems.map(({ title, text }) => (
-                <li key={title}>
-                  <strong>{title}:</strong> {text}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="info-card info-card--accent">
-            <h2 className="info-card__title">Uso mínimo de dados</h2>
-            <p className="info-card__text">
-              O site não tem cadastro obrigatório nem área de conta. O contato é
-              feito diretamente pelos canais externos de atendimento.
-            </p>
-            <div style={{ height: "1rem" }} aria-hidden="true" />
-            <p className="info-note">
-              Esta página resume a prática atual de atendimento. Se você quiser
-              revisar ou alterar um dado, fale com a gente pelo WhatsApp ou por
-              e-mail.
-            </p>
-            <div style={{ height: "1rem" }} aria-hidden="true" />
-            <div className="info-actions">
-              <WhatsAppButton
-                href={buildGeneralWhatsAppLink()}
-                label="FALAR NO WHATSAPP"
-                large
-              />
-              <Link to="/contato" className="info-link">
-                CONTATO
-              </Link>
-            </div>
-          </div>
+    <InfoPage
+      title="Privacidade"
+      lead="Entenda como tratamos os dados compartilhados durante o atendimento."
+    >
+      {sections.map(({ title, text }) => (
+        <InfoSection key={title} title={title}>
+          <p>{text}</p>
+        </InfoSection>
+      ))}
+      <InfoSection title="Uso mínimo de dados">
+        <p>
+          O site não tem cadastro obrigatório nem área de conta. O contato é
+          feito diretamente pelos canais externos de atendimento.
+        </p>
+        <p>
+          Esta página resume a prática atual de atendimento. Se você quiser
+          revisar ou alterar um dado, fale com a gente pelo WhatsApp ou por
+          e-mail.
+        </p>
+        <div className="info__actions">
+          <WhatsAppButton
+            href={buildGeneralWhatsAppLink()}
+            label="FALAR NO WHATSAPP"
+          />
+          <Link to="/contato" className="info__link" viewTransition>
+            Ver todos os contatos
+          </Link>
         </div>
-      </div>
-    </section>
+      </InfoSection>
+    </InfoPage>
   );
 }

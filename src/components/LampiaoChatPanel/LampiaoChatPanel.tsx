@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { LAMPIAO_STRATEGIC_QUESTIONS } from "@/config/lampiaoChatbot";
 import { askLampiao } from "@/services/lampiaoApi";
 import type { LampiaoMessage } from "@/services/lampiaoApi";
+import { buildGeneralWhatsAppLink } from "@/utils/whatsapp";
 import "./LampiaoChatPanel.css";
 
 interface LampiaoChatPanelProps {
@@ -25,7 +26,7 @@ export function LampiaoChatPanel({
   ]);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const chips = useMemo(() => LAMPIAO_STRATEGIC_QUESTIONS.slice(0, 4), []);
 
@@ -42,17 +43,15 @@ export function LampiaoChatPanel({
     setMessages(nextMessages);
     setDraft("");
     setSending(true);
-    setError(null);
+    setFailed(false);
 
     try {
       const answer = await askLampiao(nextMessages);
       setMessages((prev) => [...prev, { role: "assistant", content: answer }]);
     } catch (err) {
-      const text =
-        err instanceof Error
-          ? err.message
-          : "Não foi possível responder agora.";
-      setError(text);
+      // O detalhe técnico fica no console; o cliente recebe uma saída.
+      console.error(err);
+      setFailed(true);
     } finally {
       setSending(false);
     }
@@ -95,7 +94,19 @@ export function LampiaoChatPanel({
         {sending && (
           <p className="lampiao-chat__typing">Lampião está pensando...</p>
         )}
-        {error && <p className="lampiao-chat__error">{error}</p>}
+        {failed && (
+          <p className="lampiao-chat__error">
+            O Lampião não conseguiu responder. Tente de novo ou{" "}
+            <a
+              href={buildGeneralWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              fale com a gente no WhatsApp
+            </a>
+            .
+          </p>
+        )}
       </div>
 
       <div className="lampiao-chat__chips">
@@ -116,6 +127,7 @@ export function LampiaoChatPanel({
           type="text"
           className="lampiao-chat__input"
           placeholder="Escreva sua pergunta"
+          aria-label="Sua pergunta para o Lampião"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           disabled={sending}

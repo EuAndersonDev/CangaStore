@@ -1,6 +1,7 @@
 import { type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { CollectionStrip } from "@/components/CollectionStrip/CollectionStrip";
+import { FaqList } from "@/components/FaqList/FaqList";
 import { Forge } from "@/components/Forge/Forge";
 import { Hero } from "@/components/Hero/Hero";
 import { HowToBuy } from "@/components/HowToBuy/HowToBuy";
@@ -51,16 +52,10 @@ export function HomePage() {
               Ver todas as dúvidas
             </Link>
           </div>
-          <div>
-            {faq
-              .filter((entry) => entry.onHome)
-              .map(({ question, answer }) => (
-                <details key={question} name="home-faq">
-                  <summary>{question}</summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-          </div>
+          <FaqList
+            name="home-faq"
+            entries={faq.filter((entry) => entry.onHome)}
+          />
         </div>
       </section>
     </div>

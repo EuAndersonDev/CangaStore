@@ -2,7 +2,6 @@ import { CatalogGrid } from "@/components/CatalogGrid/CatalogGrid";
 import { Medallion } from "@/components/Medallion/MedallionArt";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import "./pages.css";
 import "./CatalogPage.css";
 
 export function CatalogPage() {

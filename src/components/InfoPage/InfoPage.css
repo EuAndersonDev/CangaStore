@@ -1,0 +1,142 @@
+.info {
+  padding: clamp(40px, 6vw, 88px) 0 clamp(72px, 9vw, 128px);
+}
+
+.info__head {
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.info__head h1 {
+  font-size: clamp(3.5rem, 11vw, 8.5rem);
+  line-height: 0.85;
+  text-wrap: balance;
+}
+
+.info__head p {
+  max-width: 42ch;
+  margin: 20px 0 0;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.info__section {
+  display: grid;
+  gap: 12px;
+}
+
+.info__section + .info__section {
+  margin-top: clamp(36px, 4.5vw, 60px);
+}
+
+.info__section h2 {
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.info__text h2 {
+  margin-bottom: 12px;
+}
+
+.info__text {
+  max-width: 62ch;
+  color: var(--text-secondary);
+}
+
+.info__text p {
+  margin: 0;
+}
+
+.info__text p + p {
+  margin-top: 0.75em;
+}
+
+.info__text .info__actions {
+  margin-top: 24px;
+}
+
+.info__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: center;
+}
+
+.info__link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.info__link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* No celular as perguntas vêm antes do convite para o WhatsApp */
+@media (max-width: 899px) {
+  .info__section--top .info__text {
+    order: 1;
+    margin-top: 36px;
+  }
+}
+
+@media (min-width: 900px) {
+  .info__section {
+    grid-template-columns: minmax(220px, 0.55fr) 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: baseline;
+  }
+
+  .info__section--top {
+    align-items: start;
+  }
+}
+
+/* Canais de contato: linhas grandes, a principal em destaque */
+.channels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channels a {
+  display: grid;
+  gap: 2px;
+  padding: 22px 0;
+}
+
+.channels__name {
+  width: fit-content;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.4vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--accent-red) 0 0) 0 100% / 0 3px no-repeat;
+  transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.channels a:hover .channels__name {
+  background-size: 100% 3px;
+}
+
+.channels__use {
+  color: var(--text-secondary);
+}
+
+.channels__main .channels__name {
+  color: var(--whatsapp-green);
+}
+
+@media (min-width: 900px) {
+  .channels a {
+    grid-template-columns: 1fr minmax(260px, 0.5fr);
+    gap: 40px;
+    align-items: baseline;
+    padding: 18px 0;
+  }
+}

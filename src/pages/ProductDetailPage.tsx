@@ -9,7 +9,7 @@ import { getProductBySlug, products } from "@/data/products";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { formatCurrency } from "@/utils/formatCurrency";
 import { buildProductWhatsAppLink } from "@/utils/whatsapp";
-import "./pages.css";
+import { NotFoundPage } from "./NotFoundPage";
 import "./ProductDetailPage.css";
 
 /** Numeração brasileira de aros. */
@@ -49,7 +49,7 @@ export function ProductDetailPage() {
   const [swapped, setSwapped] = useState(false);
   const [size, setSize] = useState("");
   const { add } = useBag();
-  useDocumentTitle(product?.name);
+  useDocumentTitle(product?.name ?? "Página não encontrada");
 
   useEffect(() => {
     setActiveImage(0);
@@ -57,18 +57,7 @@ export function ProductDetailPage() {
     setSize("");
   }, [slug]);
 
-  if (!product) {
-    return (
-      <section className="page-section page-section--top">
-        <div className="container" style={{ textAlign: "center" }}>
-          <h1 className="section-title">PRODUTO NÃO ENCONTRADO</h1>
-          <Link to="/catalogo" className="btn-red">
-            VOLTAR AO CATÁLOGO
-          </Link>
-        </div>
-      </section>
-    );
-  }
+  if (!product) return <NotFoundPage />;
 
   const { images } = product;
   const isRing = product.category === "Anéis";

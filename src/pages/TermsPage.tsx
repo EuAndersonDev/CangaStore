@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
+import { InfoPage, InfoSection } from "@/components/InfoPage/InfoPage";
 import { WhatsAppButton } from "@/components/WhatsAppButton/WhatsAppButton";
 import { buildGeneralWhatsAppLink } from "@/utils/whatsapp";
-import "./InfoPages.css";
 
-const termSections = [
+const sections = [
   {
     title: "Uso do site",
     items: [
@@ -36,68 +36,36 @@ const termSections = [
 
 export function TermsPage() {
   return (
-    <section className="info-page noise-bg" aria-labelledby="terms-title">
-      <div className="info-page__grain" aria-hidden="true" />
-
-      <div className="container info-page__shell">
-        <header className="info-page__hero">
-          <span className="info-page__eyebrow">Condições de uso</span>
-          <h1 id="terms-title" className="info-page__title">
-            Termos de uso
-          </h1>
-          <p className="info-page__lead">
-            Regras básicas para navegar, consultar o catálogo e fazer pedidos na
-            Canga Store.
-          </p>
-        </header>
-
-        <div className="info-page__grid">
-          <div className="info-card">
-            <ul className="info-list">
-              {termSections.map(({ title, items }) => (
-                <li key={title}>
-                  <strong>{title}:</strong>
-                  <div>
-                    {items.map((item) => (
-                      <p
-                        key={item}
-                        className="info-card__text"
-                        style={{ marginTop: "0.5rem" }}
-                      >
-                        {item}
-                      </p>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="info-card info-card--accent">
-            <h2 className="info-card__title">Antes de fechar o pedido</h2>
-            <p className="info-card__text">
-              Confirme medida, endereço, modelo e qualquer personalização. Isso
-              evita ruído no atendimento e acelera a produção.
-            </p>
-            <div style={{ height: "1rem" }} aria-hidden="true" />
-            <p className="info-note">
-              Este conteúdo tem caráter informativo e pode ser atualizado sem
-              aviso para acompanhar mudanças no catálogo e no atendimento.
-            </p>
-            <div style={{ height: "1rem" }} aria-hidden="true" />
-            <div className="info-actions">
-              <WhatsAppButton
-                href={buildGeneralWhatsAppLink()}
-                label="TIRAR DÚVIDAS"
-                large
-              />
-              <Link to="/faq" className="info-link">
-                VER FAQ
-              </Link>
-            </div>
-          </div>
+    <InfoPage
+      title="Termos de uso"
+      lead="Regras básicas para navegar, consultar o catálogo e fazer pedidos na Canga Store."
+    >
+      {sections.map(({ title, items }) => (
+        <InfoSection key={title} title={title}>
+          {items.map((item) => (
+            <p key={item}>{item}</p>
+          ))}
+        </InfoSection>
+      ))}
+      <InfoSection title="Antes de fechar o pedido">
+        <p>
+          Confirme medida, endereço, modelo e qualquer personalização. Isso
+          evita ruído no atendimento e acelera a produção.
+        </p>
+        <p>
+          Este conteúdo tem caráter informativo e pode ser atualizado sem aviso
+          para acompanhar mudanças no catálogo e no atendimento.
+        </p>
+        <div className="info__actions">
+          <WhatsAppButton
+            href={buildGeneralWhatsAppLink()}
+            label="TIRAR DÚVIDAS NO WHATSAPP"
+          />
+          <Link to="/faq" className="info__link" viewTransition>
+            Ver dúvidas frequentes
+          </Link>
         </div>
-      </div>
-    </section>
+      </InfoSection>
+    </InfoPage>
   );
 }

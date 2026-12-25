@@ -1,12 +1,14 @@
 import { LampiaoChatPanel } from "@/components/LampiaoChatPanel/LampiaoChatPanel";
-import "./pages.css";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import "./LampiaoChatPage.css";
 
 export function LampiaoChatPage() {
+  useDocumentTitle("Converse com o Lampião");
+
   return (
-    <section className="page-section page-section--top lampiao-chat-page">
-      <div className="container lampiao-chat-page__container">
-        <LampiaoChatPanel fullscreen />
-      </div>
+    <section className="chat-page container">
+      <h1 className="sr-only">Converse com o Lampião</h1>
+      <LampiaoChatPanel fullscreen />
     </section>
   );
 }

@@ -144,11 +144,8 @@
 .filter-pill {
   flex-shrink: 0;
   padding: 8px 24px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 18px;
+  line-height: 1.2;
   border-radius: var(--radius-pill);
   border: 1px solid var(--outline-variant);
   color: var(--text-muted);

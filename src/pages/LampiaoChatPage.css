@@ -1,0 +1,9 @@
+.chat-page {
+  max-width: 860px;
+  padding-block: 16px 48px;
+}
+
+/* a conversa já está aberta: o botão que abre a conversa só atrapalha */
+body:has(.chat-page) .lampiao-floating {
+  display: none;
+}
